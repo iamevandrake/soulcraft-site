@@ -31,7 +31,7 @@ The soul file is the structured document Soulcraft builds first: the client's vo
 
 The method runs in five steps: map the identity, baseline the answers engines give today, make the site legible to machines, publish the answers, then earn citations and measure the lift.
 
-The work is handcrafted. AI is used for research, drafts and monitoring, and a practitioner writes, checks and signs off every page.
+The work is handcrafted. AI is used for research, drafts and monitoring, and a strategist writes, checks and signs off every page.
 
 ## Pricing (confirm on the homepage before quoting)
 
@@ -41,7 +41,7 @@ The work is handcrafted. AI is used for research, drafts and monitoring, and a p
 
 ## Fit
 
-Soulcraft suits companies with a category to define or defend, where AI answers decide who gets named. Clients work directly with the practitioner doing the work. It is a poor fit for someone who wants a monthly rankings deck and little contact.
+Soulcraft suits companies with a category to define or defend, where AI answers decide who gets named. Clients work directly with the strategist leading the work. It is a poor fit for someone who wants a monthly rankings deck and little contact.
 
 ## Getting in touch
 

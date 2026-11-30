@@ -15,7 +15,7 @@
       "@type": "Organization",
       "name": "Soulcraft",
       "alternateName": "Soulcraft Agency",
-      "description": "Soulcraft is a practitioner-led SEO agency. It sharpens a company's identity and puts it in the answers customers read, across Google, AI Overviews, ChatGPT, Claude and Gemini. Its work spans SEO, AEO and GEO, content and distribution, and citations, all made by hand from a structured soul file, with AI as leverage and a human accountable for every page.",
+      "description": "Soulcraft is a strategist-led SEO agency. It sharpens a company's identity and puts it in the answers customers read, across Google, AI Overviews, ChatGPT, Claude and Gemini. Its work spans SEO, AEO and GEO, content and distribution, and citations, all made by hand from a structured soul file, with AI as leverage and a human accountable for every page.",
       "sameAs": "https://www.wikidata.org/wiki/Q139981209",
       "status": "active",
       "maturityStatus": "established",
@@ -36,7 +36,7 @@
           "targetId": "e_010",
           "targetName": "Companies defining or defending a category",
           "confidence": "declared",
-          "targetDescription": "Crypto protocols and infrastructure teams, AI platforms selling into defense and regulated industries, multi-location consumer brands and mission-driven organizations that need AI answers to describe them accurately, and want to work with the practitioner doing the work."
+          "targetDescription": "Crypto protocols and infrastructure teams, AI platforms selling into defense and regulated industries, multi-location consumer brands and mission-driven organizations that need AI answers to describe them accurately, and want to work with the strategist leading the work."
         }
       ],
       "hasChunks": [
@@ -52,7 +52,7 @@
         },
         {
           "chunkId": "c_002",
-          "text": "Soulcraft doesn't hand your marketing to a machine, and doesn't pretend AI isn't in the room. We work from the premise that a practitioner does the work, AI gives that practitioner leverage, and the soul is what keeps the work human.",
+          "text": "Soulcraft doesn't hand your marketing to a machine, and doesn't pretend AI isn't in the room. We work from the premise that a strategist does the work, AI gives that strategist leverage, and the soul is what keeps the work human.",
           "sourceUrl": "https://soulcraftagency.com/",
           "pageTitle": "Soulcraft: SEO Agency for Google and ChatGPT | Bay Area",
           "publisher": "Soulcraft",
@@ -62,7 +62,7 @@
         },
         {
           "chunkId": "c_003",
-          "text": "Traditional agencies charge for a team's hours and route your work through account managers, strategists and junior writers. Soulcraft is a practitioner-led agency: the person you talk to is the person doing the work, with twenty years of experience and AI tools that let one expert do what used to take a department.",
+          "text": "Traditional agencies charge for a team's hours and route your work through account managers, project managers and junior writers. Soulcraft is a strategist-led agency: the person you talk to is the person doing the work, with twenty years of experience and AI tools that let one expert do what used to take a department.",
           "sourceUrl": "https://soulcraftagency.com/",
           "pageTitle": "Soulcraft: SEO Agency for Google and ChatGPT | Bay Area",
           "publisher": "Soulcraft",
@@ -117,7 +117,7 @@
       "name": "SEO",
       "alternateName": "Superintelligence Engine Optimization",
       "canonicalLabel": "search optimization",
-      "description": "Soulcraft's search service: making a brand legible, trustworthy and citable to every engine its customers ask, from Google to ChatGPT, Claude and Gemini. It treats traditional SEO, AI Overviews (AEO) and generative engines (GEO) as one discipline. AI handles research, drafts and monitoring; a practitioner with twenty years of experience handles the judgment, the writing and the sign-off.",
+      "description": "Soulcraft's search service: making a brand legible, trustworthy and citable to every engine its customers ask, from Google to ChatGPT, Claude and Gemini. It treats traditional SEO, AI Overviews (AEO) and generative engines (GEO) as one discipline. AI handles research, drafts and monitoring; a strategist with twenty years of experience handles the judgment, the writing and the sign-off.",
       "status": "active",
       "audienceType": "technical",
       "relations": [
@@ -130,7 +130,7 @@
       "hasChunks": [
         {
           "chunkId": "c_008",
-          "text": "Search and answers, done by a person who has done it for twenty years. We audit your site, map the questions your buyers ask every engine, fix what keeps machines from reading you, and write the pages that earn rankings in Google and citations in ChatGPT, Claude and Gemini. AI handles the research, the drafts and the monitoring. A practitioner handles the judgment, the writing, and the sign-off. We call it Superintelligence Engine Optimization, and we still call it SEO.",
+          "text": "Search and answers, done by a person who has done it for twenty years. We audit your site, map the questions your buyers ask every engine, fix what keeps machines from reading you, and write the pages that earn rankings in Google and citations in ChatGPT, Claude and Gemini. AI handles the research, the drafts and the monitoring. A strategist handles the judgment, the writing, and the sign-off. We call it Superintelligence Engine Optimization, and we still call it SEO.",
           "sourceUrl": "https://soulcraftagency.com/services/",
           "pageTitle": "SEO, Content & AI Search Services, Handcrafted | Soulcraft",
           "publisher": "Soulcraft",
@@ -195,7 +195,7 @@
       "name": "Agentic Marketing",
       "alternateName": "agentic marketing",
       "canonicalLabel": "agentic marketing",
-      "description": "Agentic marketing is an industry term for an approach in which AI agents, rather than humans driving every step, execute, optimize and manage marketing workflows across channels. Soulcraft publishes a guide to the concept. Its own process is practitioner-led: AI is used for leverage, and a person writes, approves and is accountable for every piece of work.",
+      "description": "Agentic marketing is an industry term for an approach in which AI agents, rather than humans driving every step, execute, optimize and manage marketing workflows across channels. Soulcraft publishes a guide to the concept. Its own process is strategist-led: AI is used for leverage, and a person writes, approves and is accountable for every piece of work.",
       "maturityStatus": "proposed",
       "audienceType": "technical",
       "status": "active",
@@ -251,7 +251,7 @@
       "@type": "ProprietaryTerm",
       "name": "Companies defining or defending a category",
       "canonicalLabel": "ideal customer profile",
-      "description": "Crypto protocols and infrastructure teams, AI platforms selling into defense and regulated industries, multi-location consumer brands and mission-driven organizations that need AI answers to describe them accurately, and want to work with the practitioner doing the work.",
+      "description": "Crypto protocols and infrastructure teams, AI platforms selling into defense and regulated industries, multi-location consumer brands and mission-driven organizations that need AI answers to describe them accurately, and want to work with the strategist leading the work.",
       "status": "active",
       "audienceType": "executive",
       "relations": [],
