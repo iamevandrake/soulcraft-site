@@ -127,7 +127,7 @@
       "name": "Soulcraft -- SEO With Soul",
       "description": "Soulcraft is an SEO agency that puts you in the answers your customers are looking for.",
       "datePublished": "2026-03-08",
-      "dateModified": "2026-10-19",
+      "dateModified": "2026-11-19",
       "speakable": {
         "@type": "SpeakableSpecification",
         "cssSelector": [".opening h1", ".opening .hero-sub", ".narrative-block h2", ".narrative-block p"]
@@ -540,8 +540,144 @@ footer { padding: 48px 0; border-top: 1px solid var(--border); }
 .compare-table td { color: var(--muted); }
 .compare-table td.sc { color: var(--text); background: var(--accent-dim); }
 @media (max-width: 768px) { .method-steps li { padding-left: 44px; } .compare-table th, .compare-table td { padding: 14px 16px; } }
+
+/* ============================================================
+ * Motion layer ("Flash feel"). Progressive enhancement only:
+ * every hidden/offset starting state is scoped to html.fx, a class
+ * the inline head script adds when JS runs and the visitor has not
+ * asked for reduced motion. Without it the page is the static page.
+ * ============================================================ */
+:root { --ease-back: cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+/* Hero kicker */
+.hero-kicker { white-space: nowrap; display: flex; align-items: center; justify-content: center; gap: 16px; margin: 0 0 26px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.42em; color: var(--color-accent); }
+.hero-kicker span { margin-right: -0.42em; }
+.hero-kicker::before, .hero-kicker::after { content: ''; width: 56px; height: 1px; background: var(--color-accent-line); flex: none; }
+
+/* Hero stage: vector rings and shapes behind the headline */
+.opening { overflow: hidden; }
+.stage { position: absolute; inset: 0; pointer-events: none; display: none; }
+html.fx .stage { display: block; -webkit-mask-image: radial-gradient(ellipse 50% 62% at 50% 54%, transparent 0 52%, #000 100%); mask-image: radial-gradient(ellipse 50% 62% at 50% 54%, transparent 0 52%, #000 100%); }
+.stage svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.stage .ring { fill: none; stroke: var(--color-rule-strong); stroke-width: 1.2; }
+.stage .ring.gold { stroke: var(--color-accent-line); }
+.stage .node { fill: var(--color-accent); }
+.stage .node.gold { fill: var(--color-accent-line); }
+.stage .shape { fill: none; stroke: var(--color-accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.stage .shape.gold { stroke: var(--color-accent-line); }
+.stage .par { transform: translate(calc(var(--mx, 0) * var(--k, 10) * 1px), calc(var(--my, 0) * var(--k, 10) * 1px)); transition: transform 0.5s var(--ease-out); }
+.stage .pop, .stage .spin { transform-origin: 600px 340px; }
+.stage .spin { animation: spin var(--t, 80s) linear infinite; }
+.stage .spin.rev { animation-direction: reverse; }
+.stage .bob { transform-box: fill-box; transform-origin: center; animation: bob var(--t, 7s) ease-in-out infinite alternate; }
+html.fx .opening.play .stage .pop { animation: ringIn 1.1s var(--ease-back) both; animation-delay: var(--d, 0s); }
+html.fx .opening.play .stage .fly { transform-box: fill-box; transform-origin: center; animation: flyIn 0.9s var(--ease-back) both; animation-delay: var(--d, 0.3s); }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes bob { from { transform: translateY(-9px) rotate(-8deg); } to { transform: translateY(9px) rotate(10deg); } }
+@keyframes ringIn { from { transform: scale(0.35) rotate(-40deg); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes flyIn { from { transform: scale(0) rotate(-180deg); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* Hero intro timeline */
+html.fx .opening.play .hero-kicker span { display: inline-block; animation: kickerIn 0.9s var(--ease-out) both; }
+html.fx .opening.play .hero-kicker::before, html.fx .opening.play .hero-kicker::after { animation: lineGrow 0.8s var(--ease-out) 0.25s both; }
+html.fx .opening.play .hero-kicker::before { transform-origin: right center; }
+html.fx .opening.play .hero-kicker::after { transform-origin: left center; }
+@keyframes kickerIn { from { transform: scaleX(1.8); opacity: 0; filter: blur(5px); } to { transform: none; opacity: 1; filter: blur(0); } }
+@keyframes lineGrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+html.fx .opening.play h1:not(.split) { visibility: hidden; }
+html.fx .opening h1 .w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.1em 0.05em 0.2em; margin: -0.1em -0.05em -0.2em; }
+html.fx .opening h1 .wi { display: inline-block; transform-origin: 0 100%; }
+html.fx .opening.play h1 .wi { animation: wordUp 0.7s var(--ease-out) both; animation-delay: calc(0.1s + var(--i, 0) * 0.04s); }
+html.fx .opening h1 em .wi { background-image: linear-gradient(100deg, var(--color-accent) 0%, var(--color-accent) 42%, oklch(78% 0.12 75) 50%, var(--color-accent) 58%, var(--color-accent) 100%); background-size: 260% 100%; background-position: 100% 0; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+html.fx .opening.play h1 em .wi { animation: wordUp 0.7s var(--ease-out) both, shine 6s ease-in-out 1.3s infinite; animation-delay: calc(0.1s + var(--i, 0) * 0.04s), 1.3s; }
+@keyframes wordUp { from { transform: translateY(118%) rotate(5deg); } to { transform: none; } }
+@keyframes shine { 0% { background-position: 100% 0; } 22%, 100% { background-position: 0 0; } }
+
+html.fx .opening.play .hero-sub { animation: subIn 0.8s var(--ease-out) 0.55s both; }
+@keyframes subIn { from { transform: translateY(18px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+.replay { display: none; }
+html.fx .replay { display: inline-flex; align-items: center; gap: 8px; position: absolute; right: 28px; bottom: 18px; z-index: 2; padding: 7px 14px; border: 1px solid var(--color-rule-strong); border-radius: 100px; background: var(--color-surface); color: var(--color-muted); font: 600 11px/1 var(--font-body); letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; transition: color var(--dur-fast), border-color var(--dur-fast), transform var(--dur-mid) var(--ease-back); }
+html.fx .replay:hover { color: var(--color-accent); border-color: var(--color-accent); transform: scale(1.06); }
+html.fx .replay svg { width: 12px; height: 12px; transition: transform 0.6s var(--ease-out); }
+html.fx .replay:hover svg { transform: rotate(-360deg); }
+html.fx .opening.play .replay { animation: subIn 0.6s var(--ease-out) 1.6s both; }
+
+/* Nav mark draws itself, then beats on hover */
+html.fx .heartmark rect, html.fx .heartmark path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.3s var(--ease-in-out) 0.1s forwards; }
+html.fx .heartmark path { animation-delay: 0.45s; }
+html.fx .heartmark circle { transform-box: fill-box; transform-origin: center; animation: flyIn 0.5s var(--ease-back) 1.5s both; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.logo:hover .heartmark { animation: beat 0.9s var(--ease-in-out) infinite; }
+@keyframes beat { 0%, 100% { transform: scale(1); } 18% { transform: scale(1.14); } 36% { transform: scale(0.98); } 54% { transform: scale(1.08); } }
+
+/* Scroll scrubber under the nav (element is created by script) */
+.scrub { position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: var(--color-accent); transform: scaleX(var(--p, 0)); transform-origin: left center; pointer-events: none; }
+
+/* Ticker band */
+.ticker { background: var(--color-ink); color: var(--color-paper); overflow: hidden; padding: 12px 24px; }
+.ticker-track { display: block; }
+.ticker-set { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 22px; font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; line-height: 1.6; }
+.ticker-set em { font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: 20px; letter-spacing: 0; text-transform: none; color: oklch(82% 0.1 75); }
+.ticker-set i { font-style: normal; color: oklch(70% 0.09 72); font-size: 10px; }
+html.fx .ticker { padding: 12px 0; animation: bandIn 0.8s var(--ease-out) 0.7s both; }
+html.fx .ticker-track { display: flex; width: max-content; }
+html.fx .ticker-set { flex: none; flex-wrap: nowrap; white-space: nowrap; padding-right: 22px; }
+html.fx .ticker-track.run { animation: tick var(--tick, 40s) linear infinite; }
+html.fx .ticker:hover .ticker-track { animation-play-state: paused; }
+@keyframes tick { to { transform: translateX(-50%); } }
+@keyframes bandIn { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+/* Scroll tweens. data-fx is set by script, so nothing is hidden unless the observer exists. */
+html.fx [data-fx] { opacity: 0; transition: opacity 0.7s var(--ease-out) var(--d, 0ms), transform 0.85s var(--ease-back) var(--d, 0ms); }
+html.fx [data-fx="rise"] { transform: translateY(30px); }
+html.fx [data-fx="card"] { transform: translateY(48px) rotate(-1.6deg) scale(0.95); }
+html.fx [data-fx="left"] { transform: translateX(-44px); }
+html.fx [data-fx="right"] { transform: translateX(44px); }
+html.fx [data-fx="pop"] { transform: scale(0.55); }
+html.fx [data-fx="spin"] { transform: rotate(-200deg) scale(0.2); }
+html.fx [data-fx="row"] { transform: translateX(-18px); }
+html.fx [data-fx].fx-in { opacity: 1; transform: none; }
+html.fx .method-steps li[data-fx]::before { transform: scale(0) rotate(-90deg); transition: transform 0.6s var(--ease-back) calc(var(--d, 0ms) + 0.2s); }
+html.fx .method-steps li[data-fx].fx-in::before { transform: none; }
+html.fx .closing h2[data-fx] em { background-size: 0 2px; transition: background-size 0.9s var(--ease-out) 0.45s; }
+html.fx .closing h2[data-fx].fx-in em { background-size: 100% 2px; }
+
+/* Rollovers */
+.nav-right a:not(.nav-cta-btn) { position: relative; }
+.nav-right a:not(.nav-cta-btn)::after { content: ''; position: absolute; left: 0; right: 0; bottom: -6px; height: 1px; background: var(--color-accent); transform: scaleX(0); transform-origin: left center; transition: transform var(--dur-mid) var(--ease-out); }
+.nav-right a:not(.nav-cta-btn):hover::after { transform: scaleX(1); }
+.nav-cta-btn, .tier-btn, .closing-form button { position: relative; overflow: hidden; }
+.nav-right .nav-cta-btn { display: inline-block; }
+.nav-cta-btn::before, .tier-btn::before, .closing-form button::before { content: ''; position: absolute; top: -20%; bottom: -20%; left: -60%; width: 40%; background: linear-gradient(100deg, transparent, oklch(100% 0 0 / 0.38), transparent); transform: skewX(-20deg); pointer-events: none; }
+.nav-cta-btn:hover::before, .tier-btn:hover::before, .closing-form button:hover::before { left: 130%; transition: left 0.65s var(--ease-out); }
+.closing-form button { transition: transform var(--dur-mid) var(--ease-back), background var(--dur-fast); }
+.closing-form button:hover { transform: scale(1.04); }
+.cap-card { transition: border-color var(--dur-mid) var(--ease-out), box-shadow var(--dur-mid) var(--ease-out), transform 0.3s var(--ease-out); }
+.cap-card:hover { transform: translateY(-6px); box-shadow: 0 1px 0 var(--color-accent-line) inset, 0 18px 32px -24px oklch(22% 0.014 60 / 0.45); }
+.cap-card > img { transition: transform 0.5s var(--ease-back); }
+.cap-card:hover > img { transform: scale(1.18) rotate(-6deg); }
+.client-logos a { transition: opacity var(--dur-mid) var(--ease-out), transform var(--dur-mid) var(--ease-back); }
+.client-logos a:hover, .client-logos a:focus-visible { transform: translateY(-4px) scale(1.06); }
+.addon-card, .tier-core { transition: border-color 0.3s, transform 0.3s var(--ease-out); }
+.addon-card:hover, .tier-core:hover { transform: translateY(-4px); }
+
+@media (max-width: 768px) {
+  .hero-kicker { font-size: 10px; letter-spacing: 0.32em; gap: 10px; margin-bottom: 18px; }
+  .hero-kicker span { margin-right: -0.32em; }
+  .hero-kicker::before, .hero-kicker::after { width: 24px; }
+  html.fx .replay { display: none; }
+  .ticker-set { font-size: 10px; letter-spacing: 2.5px; gap: 4px 16px; }
+  .ticker-set em { font-size: 17px; }
+  html.fx .ticker-set { padding-right: 16px; }
+}
+@media (max-width: 380px) { .hero-kicker { letter-spacing: 0.22em; gap: 8px; } .hero-kicker span { margin-right: -0.22em; } .hero-kicker::before, .hero-kicker::after { width: 12px; } }
+@media (hover: none) { .cap-card:hover, .addon-card:hover, .tier-core:hover { transform: none; } }
+@media print { html.fx [data-fx] { opacity: 1 !important; transform: none !important; } .stage, .ticker, .replay, .scrub { display: none !important; } }
 </style>
 <script type="text/javascript">     (function(c,l,a,r,i,t,y){         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};         t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);     })(window, document, "clarity", "script", "y0ez4omsj4"); </script>  
+<script>(function(d){try{if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))d.classList.add('fx')}catch(e){}})(document.documentElement)</script>
 <!-- Agent discovery: ARD catalog (same file at both paths) -->
 <link rel="ard" href="/.well-known/ard.json">
 <link rel="ai-catalog" href="/.well-known/ai-catalog.json">
@@ -553,8 +689,8 @@ footer { padding: 48px 0; border-top: 1px solid var(--border); }
   <div class="container">
     <a href="/" class="logo" aria-label="Soulcraft home">
       <svg class="heartmark" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <rect x="20" y="20" width="160" height="160" rx="4" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/>
-        <path d="M100 152 C 100 152, 48 116, 46 84 C 44 62, 58 50, 74 50 C 86 50, 94 58, 100 68 C 106 58, 114 50, 126 50 C 142 50, 156 62, 154 84 C 152 116, 100 152, 100 152Z" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <rect pathLength="1" x="20" y="20" width="160" height="160" rx="4" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <path pathLength="1" d="M100 152 C 100 152, 48 116, 46 84 C 44 62, 58 50, 74 50 C 86 50, 94 58, 100 68 C 106 58, 114 50, 126 50 C 142 50, 156 62, 154 84 C 152 116, 100 152, 100 152Z" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
         <circle cx="100" cy="96" r="4.5" fill="currentColor"/>
       </svg>
       <span class="logo-text">Soul<span>craft</span></span>
@@ -581,13 +717,77 @@ footer { padding: 48px 0; border-top: 1px solid var(--border); }
 <main>
 
 <!-- Opening -->
-<section class="opening">
+<section class="opening play">
+  <div class="stage" aria-hidden="true">
+    <svg viewBox="0 0 1200 680" preserveAspectRatio="xMidYMid slice" focusable="false">
+      <g class="par" style="--k:8"><g class="pop" style="--d:0s"><g class="spin" style="--t:70s">
+        <circle class="ring gold" cx="600" cy="340" r="300" stroke-dasharray="2 10"/>
+        <circle class="node" cx="900" cy="340" r="5"/>
+        <circle class="node gold" cx="388" cy="128" r="3.5"/>
+      </g></g></g>
+      <g class="par" style="--k:16"><g class="pop" style="--d:.12s"><g class="spin rev" style="--t:110s">
+        <circle class="ring" cx="600" cy="340" r="455"/>
+        <circle class="node gold" cx="600" cy="-115" r="6"/>
+        <circle class="node" cx="206" cy="567" r="4.5"/>
+        <circle class="node" cx="994" cy="567" r="3.5"/>
+      </g></g></g>
+      <g class="par" style="--k:26"><g class="pop" style="--d:.24s"><g class="spin" style="--t:150s">
+        <circle class="ring gold" cx="600" cy="340" r="560" stroke-dasharray="18 8 2 8"/>
+        <circle class="node" cx="40" cy="340" r="6"/>
+        <circle class="node gold" cx="1160" cy="340" r="4"/>
+      </g></g></g>
+      <g class="par" style="--k:38">
+        <g class="fly" style="--d:.35s"><path class="shape bob" style="--t:6s" d="M96 150v28M82 164h28"/></g>
+        <g class="fly" style="--d:.45s"><rect class="shape gold bob" style="--t:8s" x="1076" y="126" width="22" height="22" rx="2"/></g>
+        <g class="fly" style="--d:.55s"><path class="shape gold bob" style="--t:7s" d="M150 520l14 24h-28z"/></g>
+        <g class="fly" style="--d:.65s"><path class="shape bob" style="--t:9s" d="M1060 500v28M1046 514h28"/></g>
+        <g class="fly" style="--d:.5s"><circle class="shape bob" style="--t:10s" cx="150" cy="330" r="9"/></g>
+        <g class="fly" style="--d:.6s"><circle class="shape gold bob" style="--t:6.5s" cx="1082" cy="300" r="7"/></g>
+      </g>
+    </svg>
+  </div>
   <div class="opening-inner">
+    <p class="hero-kicker"><span>Influencing intelligence</span></p>
     <h1>We grow your business by optimizing it for <em>Google and ChatGPT.</em></h1>
     <p class="hero-sub">Soulcraft is an SEO agency that puts you in the answers your customers are looking for.</p>
-
   </div>
+  <button class="replay" type="button" aria-label="Replay the intro animation"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8a5.5 5.5 0 1 0 1.8-4.1"/><path d="M2.5 2.5v3.2h3.2"/></svg>Replay intro</button>
 </section>
+<script>
+/* Kinetic headline: wrap each H1 word so it can rise in. Runs before first paint; the source H1 stays plain text. */
+(function () {
+  var h = document.querySelector('.opening h1');
+  if (!h) return;
+  try {
+    if (!document.documentElement.classList.contains('fx')) return;
+    var i = 0;
+    (function walk(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+        if (n.nodeType === 1) return walk(n);
+        if (n.nodeType !== 3) return;
+        var frag = document.createDocumentFragment();
+        n.nodeValue.split(/(\s+)/).forEach(function (part) {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+          var w = document.createElement('span'); w.className = 'w';
+          var wi = document.createElement('span'); wi.className = 'wi';
+          wi.style.setProperty('--i', i++);
+          wi.textContent = part; w.appendChild(wi); frag.appendChild(w);
+        });
+        node.replaceChild(frag, n);
+      });
+    })(h);
+  } catch (e) {}
+  h.classList.add('split');
+})();
+</script>
+
+<!-- Ticker: the line Soulcraft works under, and the engines it applies to -->
+<div class="ticker">
+  <div class="ticker-track">
+    <p class="ticker-set"><em>Influencing intelligence</em> <i aria-hidden="true">&#10022;</i> Google <i aria-hidden="true">&#10022;</i> ChatGPT <i aria-hidden="true">&#10022;</i> Claude <i aria-hidden="true">&#10022;</i> Gemini <i aria-hidden="true">&#10022;</i> AI Overviews <i aria-hidden="true">&#10022;</i></p>
+  </div>
+</div>
 
 <!-- Trusted by / client logos -->
 <section class="client-strip" aria-labelledby="trusted-by-label">
@@ -1079,6 +1279,130 @@ function submitClosing() {
       document.body.style.overflow = '';
     });
   });
+})();
+</script>
+<script>
+// ============================================================
+// Motion layer: ticker, scroll tweens, parallax, tilt, scrubber.
+// Only runs when the head script set html.fx (JS on, no reduced-motion request).
+// ============================================================
+(function () {
+  var root = document.documentElement;
+  if (!root.classList.contains('fx')) return;
+  var fine = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  // Replay intro
+  var hero = document.querySelector('.opening');
+  var replay = document.querySelector('.replay');
+  if (hero && replay) replay.addEventListener('click', function () {
+    hero.classList.remove('play');
+    void hero.offsetWidth;
+    hero.classList.add('play');
+  });
+
+  // Ticker: clone the one real set (clones are aria-hidden) until it loops seamlessly
+  var track = document.querySelector('.ticker-track');
+  if (track) {
+    var set = track.querySelector('.ticker-set');
+    var build = function () {
+      Array.prototype.slice.call(track.querySelectorAll('[data-clone]')).forEach(function (c) { c.remove(); });
+      var w = set.getBoundingClientRect().width;
+      if (!w) return;
+      var perHalf = Math.ceil(window.innerWidth / w) + 1;
+      for (var n = 1; n < perHalf * 2; n++) {
+        var c = set.cloneNode(true);
+        c.setAttribute('aria-hidden', 'true');
+        c.setAttribute('data-clone', '');
+        track.appendChild(c);
+      }
+      track.style.setProperty('--tick', Math.round(perHalf * w / 55) + 's');
+      track.classList.add('run');
+    };
+    build();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(build);
+    var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(build, 200); });
+  }
+
+  // Scroll scrubber under the nav
+  var nav = document.querySelector('nav');
+  if (nav) {
+    var bar = document.createElement('div');
+    bar.className = 'scrub'; bar.setAttribute('aria-hidden', 'true');
+    nav.appendChild(bar);
+    var ticking = false;
+    var paint = function () {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.setProperty('--p', max > 0 ? Math.min(1, window.scrollY / max).toFixed(4) : 0);
+      ticking = false;
+    };
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }, { passive: true });
+    paint();
+  }
+
+  // Hero parallax
+  var stage = document.querySelector('.stage');
+  if (fine && hero && stage) {
+    hero.addEventListener('pointermove', function (e) {
+      var r = hero.getBoundingClientRect();
+      stage.style.setProperty('--mx', (((e.clientX - r.left) / r.width) * 2 - 1).toFixed(3));
+      stage.style.setProperty('--my', (((e.clientY - r.top) / r.height) * 2 - 1).toFixed(3));
+    });
+    hero.addEventListener('pointerleave', function () {
+      stage.style.setProperty('--mx', 0); stage.style.setProperty('--my', 0);
+    });
+  }
+
+  // Card tilt
+  if (fine) Array.prototype.forEach.call(document.querySelectorAll('.cap-card'), function (card) {
+    card.addEventListener('pointermove', function (e) {
+      if (card.hasAttribute('data-fx')) return;
+      var r = card.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transform = 'perspective(900px) translateY(-6px) rotateX(' + (-y * 5).toFixed(2) + 'deg) rotateY(' + (x * 6).toFixed(2) + 'deg)';
+    });
+    card.addEventListener('pointerleave', function () { card.style.transform = ''; });
+  });
+
+  // Scroll tweens
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      var el = en.target;
+      io.unobserve(el);
+      el.classList.add('fx-in');
+      var d = parseInt(el.style.getPropertyValue('--d'), 10) || 0;
+      setTimeout(function () { el.removeAttribute('data-fx'); el.classList.remove('fx-in'); el.style.removeProperty('--d'); }, d + 1100);
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0 });
+  var mark = function (sel, type, step, cap) {
+    var byParent = [];
+    Array.prototype.forEach.call(document.querySelectorAll(sel), function (el) {
+      if (el.hasAttribute('data-fx')) return;
+      var rec = null;
+      for (var j = 0; j < byParent.length; j++) if (byParent[j].p === el.parentNode) rec = byParent[j];
+      if (!rec) { rec = { p: el.parentNode, n: 0 }; byParent.push(rec); }
+      var t = typeof type === 'function' ? type(rec.n) : type;
+      el.setAttribute('data-fx', t);
+      if (step) el.style.setProperty('--d', (Math.min(rec.n, cap || 99) * step) + 'ms');
+      rec.n++;
+      io.observe(el);
+    });
+  };
+  mark('.client-strip .chapter-num', 'rise');
+  mark('.client-logos a', 'pop', 55);
+  mark('.cap-grid > .cap-card', 'card', 110);
+  mark('.capabilities > .container > .chapter-num, .capabilities > .container > h2, .capabilities > .container > p', 'rise', 80, 3);
+  mark('.manifesto blockquote, .manifesto .attribution, .manifesto .founder-bio', 'rise', 90);
+  mark('.manifesto picture', 'spin');
+  mark('.method-steps > li', 'left', 0);
+  mark('.compare-table tbody tr', 'row', 60);
+  mark('.narrative-block > *:not(ol):not(.compare-wrap)', 'rise', 70, 3);
+  mark('.home-testimonial', 'rise');
+  mark('.investment > .container > .chapter-num, .investment > .container > h2, .investment > .container > p', 'rise', 80, 3);
+  mark('.tier-core', 'left');
+  mark('.addons > *', 'right', 100);
+  mark('.closing .container > *', 'rise', 110);
 })();
 </script>
 <!-- Not Slop badge: we stand behind what we publish. https://soulcraftagency.com/notslop/ -->
