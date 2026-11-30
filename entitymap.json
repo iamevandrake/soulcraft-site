@@ -6,7 +6,7 @@
     "url": "https://soulcraftagency.com",
     "sameAs": "https://www.wikidata.org/wiki/Q139981209"
   },
-  "generated": "2026-10-19T00:00:00Z",
+  "generated": "2026-11-29T00:00:00Z",
   "profile": "core",
   "verificationStatus": "self-declared",
   "entities": [
@@ -25,11 +25,6 @@
           "predicate": "OFFERS",
           "targetId": "e_004",
           "targetName": "SEO"
-        },
-        {
-          "predicate": "OFFERS",
-          "targetId": "e_005",
-          "targetName": "Demand and Content Generation"
         },
         {
           "predicate": "TARGETS",
@@ -52,21 +47,21 @@
         },
         {
           "chunkId": "c_002",
-          "text": "Soulcraft doesn't hand your marketing to a machine, and doesn't pretend AI isn't in the room. We work from the premise that a strategist does the work, AI gives that strategist leverage, and the soul is what keeps the work human.",
+          "text": "Soulcraft doesn't hand your marketing to a machine, and doesn't pretend AI isn't in the room. We work from the premise that a strategist leads the work, AI gives that strategist leverage, and the soul is what keeps the work human.",
           "sourceUrl": "https://soulcraftagency.com/",
           "pageTitle": "Soulcraft: SEO Agency for Google and ChatGPT | Bay Area",
           "publisher": "Soulcraft",
-          "retrieved": "2026-10-09T00:00:00Z",
+          "retrieved": "2026-11-29T00:00:00Z",
           "contentType": "evidence",
           "audienceType": "general"
         },
         {
           "chunkId": "c_003",
-          "text": "Traditional agencies charge for a team's hours and route your work through account managers, project managers and junior writers. Soulcraft is a strategist-led agency: the person you talk to is the person doing the work, with twenty years of experience and AI tools that let one expert do what used to take a department.",
+          "text": "Traditional agencies charge for a team's hours and route your work through account managers, project managers and junior writers. Soulcraft is a strategist-led agency: the person you talk to is the person leading the work, with twenty years of experience and AI tools that let one expert do what used to take a department.",
           "sourceUrl": "https://soulcraftagency.com/",
           "pageTitle": "Soulcraft: SEO Agency for Google and ChatGPT | Bay Area",
           "publisher": "Soulcraft",
-          "retrieved": "2026-10-09T00:00:00Z",
+          "retrieved": "2026-11-29T00:00:00Z",
           "contentType": "evidence",
           "audienceType": "general"
         }
@@ -117,7 +112,7 @@
       "name": "SEO",
       "alternateName": "Superintelligence Engine Optimization",
       "canonicalLabel": "search optimization",
-      "description": "Soulcraft's search service: making a brand legible, trustworthy and citable to every engine its customers ask, from Google to ChatGPT, Claude and Gemini. It treats traditional SEO, AI Overviews (AEO) and generative engines (GEO) as one discipline. AI handles research, drafts and monitoring; a strategist with twenty years of experience handles the judgment, the writing and the sign-off.",
+      "description": "Soulcraft's search service: making a brand legible, trustworthy and citable to every engine its customers ask, from Google to ChatGPT, Claude and Gemini. It treats traditional SEO, AI Overviews (AEO) and generative engines (GEO) as one discipline, delivered through three pillars: code, content and citations. AI handles research, drafts and monitoring; a strategist with twenty years of experience handles the judgment, the writing and the sign-off.",
       "status": "active",
       "audienceType": "technical",
       "relations": [
@@ -130,11 +125,11 @@
       "hasChunks": [
         {
           "chunkId": "c_008",
-          "text": "Search and answers, done by a person who has done it for twenty years. We audit your site, map the questions your buyers ask every engine, fix what keeps machines from reading you, and write the pages that earn rankings in Google and citations in ChatGPT, Claude and Gemini. AI handles the research, the drafts and the monitoring. A strategist handles the judgment, the writing, and the sign-off. We call it Superintelligence Engine Optimization, and we still call it SEO.",
+          "text": "One service, three pillars. Every engagement is SEO, which we also call Superintelligence Engine Optimization, and it runs on code, content and citations, all made from your soul file. Made by hand, with AI for leverage.",
           "sourceUrl": "https://soulcraftagency.com/services/",
           "pageTitle": "SEO, Content & AI Search Services, Handcrafted | Soulcraft",
           "publisher": "Soulcraft",
-          "retrieved": "2026-10-09T00:00:00Z",
+          "retrieved": "2026-11-29T00:00:00Z",
           "contentType": "definition",
           "audienceType": "technical"
         },
@@ -150,44 +145,6 @@
         }
       ],
       "url": "https://soulcraftagency.com/services/seo/"
-    },
-    {
-      "entityId": "e_005",
-      "@type": "Service",
-      "name": "Demand and Content Generation",
-      "alternateName": "Demand Generation",
-      "description": "Soulcraft's demand generation and content service. It connects intent signals, lead scoring, CRM and email automation, and an editorial program anchored to the soul file, designed by hand and tuned by a human, so content in the brand's voice reaches prospects before they fill out a form.",
-      "status": "active",
-      "audienceType": "technical",
-      "relations": [
-        {
-          "predicate": "PART_OF",
-          "targetId": "e_001",
-          "targetName": "Soulcraft"
-        }
-      ],
-      "hasChunks": [
-        {
-          "chunkId": "c_010",
-          "text": "Pipeline with a point of view. We connect intent signals, lead scoring, and outbound sequences into a program that identifies your best prospects and reaches them before they ever fill out a form. CRM integration, email automation, and nurture flows, designed by hand and tuned by a human who reads what converts.",
-          "sourceUrl": "https://soulcraftagency.com/services/",
-          "pageTitle": "SEO, Content & AI Search Services, Handcrafted | Soulcraft",
-          "publisher": "Soulcraft",
-          "retrieved": "2026-10-09T00:00:00Z",
-          "contentType": "definition",
-          "audienceType": "technical"
-        },
-        {
-          "chunkId": "c_011",
-          "text": "A voice that doesn't get lost at scale. We build an editorial program anchored to your soul file -- the structured identity file that captures who you are, how you speak, and what you believe. Every piece we produce carries that signal forward: blog posts, landing pages, social, email. Drafted with AI, written and edited by a person, consistent across every channel.",
-          "sourceUrl": "https://soulcraftagency.com/services/",
-          "pageTitle": "SEO, Content & AI Search Services, Handcrafted | Soulcraft",
-          "publisher": "Soulcraft",
-          "retrieved": "2026-10-09T00:00:00Z",
-          "contentType": "evidence",
-          "audienceType": "technical"
-        }
-      ]
     },
     {
       "entityId": "e_007",

@@ -46,12 +46,12 @@
       { name: 'SEO', url: ORIGIN + '/services/seo/',
         description: 'Search and answers: site audits, buyer-question research across engines, technical fixes so machines can read the site, ' +
           'and pages that earn rankings in Google and citations in ChatGPT, Claude and Gemini. Soulcraft calls it Superintelligence Engine Optimization, and still calls it SEO.' },
-      { name: 'Demand Generation', url: ORIGIN + '/services/',
-        description: 'Intent signals, lead scoring, outbound sequences, CRM integration and nurture flows, designed by hand.' },
-      { name: 'Content & Identity', url: ORIGIN + '/services/',
-        description: 'An editorial program anchored to the soul file: blog posts, landing pages, social and email, written and edited by a person.' },
-      { name: 'Marketing Strategy', url: ORIGIN + '/services/',
-        description: 'Audience mapping, positioning and a go-to-market motion the team can run.' }
+      { name: 'Code (Pillar One)', url: ORIGIN + '/services/',
+        description: 'Technical SEO, schema, crawler access and a clean entity graph, so Google and the answer engines can parse the site.' },
+      { name: 'Content (Pillar Two)', url: ORIGIN + '/services/',
+        description: 'Pages that answer buyers\' questions, written by hand from the soul file and distributed where the audience and the engines both read.' },
+      { name: 'Citations (Pillar Three)', url: ORIGIN + '/services/',
+        description: 'Earning a place on the third-party sources the engines already trust: industry publications, directories, and Wikipedia where it is warranted.' }
     ],
     method: [
       'Map the identity (build the soul file)',

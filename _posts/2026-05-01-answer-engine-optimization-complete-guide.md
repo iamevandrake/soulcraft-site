@@ -3,7 +3,7 @@ layout: post
 title: "Answer Engine Optimization: The Complete 2026 Guide"
 description: "What AEO is, how AI systems decide what to surface, the four-layer strategy that works, how it differs from SEO and GEO, and the shortcuts that will cost you."
 date: 2026-05-01
-last_modified_at: 2026-10-09
+last_modified_at: 2026-11-29
 category: learn
 content_type: Guide
 keywords: "answer engine optimization, AEO guide, AEO strategy 2026, GEO generative engine optimization, how to rank in AI search, ChatGPT SEO, AEO vs SEO, AI search optimization, LLM optimization"
@@ -93,7 +93,7 @@ Before you publish anything, you need a precise, structured answer to what the c
 
 This sounds like positioning work because it is. The difference is that AEO requires it in a form machines can consume: explicit, consistent, and available in a structured file rather than living in a founder's head.
 
-At Soulcraft this is the soul.md file. Whatever you call it, the requirement is the same. Every page, every schema block, every third-party listing traces back to one description of the company. Where descriptions conflict, models average them, and the average of an inconsistent set is generic.
+At Soulcraft this is the soul file. Whatever you call it, the requirement is the same. Every page, every schema block, every third-party listing traces back to one description of the company. Where descriptions conflict, models average them, and the average of an inconsistent set is generic.
 
 Do this first. Content produced before identity is settled has to be redone.
 
@@ -202,4 +202,4 @@ The programs that fail chase volume, skip measurement, and mistake activity for 
 
 ---
 
-*Soulcraft builds AEO programs for Series A through C companies: measurement, identity, and the systems that produce the content. If that is the work you need, [start here](/contact/).*
+*Soulcraft builds AEO programs for companies defining or defending a category: measurement, identity, and the pages and citations that earn the answers. If that is the work you need, [start here](/contact/).*

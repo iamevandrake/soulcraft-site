@@ -24,8 +24,12 @@ Any page can be requested as markdown by sending `Accept: text/markdown`. In a b
 ## What Soulcraft offers
 
 - **SEO** (Soulcraft calls it Superintelligence Engine Optimization, and still calls it SEO): site audits, research into the questions buyers ask each engine, technical fixes so machines can read the site, and pages written to earn rankings in Google and citations in AI assistants.
-- **Content & Identity**: an editorial program written from the client's soul file.
-- **Demand Generation** and **Marketing Strategy**.
+
+That one engagement is delivered through three pillars:
+
+- **Code**: technical SEO, schema, crawler access and a clean entity graph.
+- **Content**: pages that answer buyers' questions, written by hand from the client's soul file, then distributed.
+- **Citations**: earning a place on the third-party sources the engines already trust.
 
 The soul file is the structured document Soulcraft builds first: the client's voice, values, positioning, audience and competitive context. Every later piece of work reads from it. Call it "the soul file".
 
