@@ -615,18 +615,6 @@ html.fx .heartmark circle { transform-box: fill-box; transform-origin: center; a
 /* Scroll scrubber under the nav (element is created by script) */
 .scrub { position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: var(--color-accent); transform: scaleX(var(--p, 0)); transform-origin: left center; pointer-events: none; }
 
-/* Ticker band */
-.ticker { background: var(--color-ink); color: var(--color-paper); overflow: hidden; padding: 12px 24px; }
-.ticker-track { display: block; }
-.ticker-set { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 22px; font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; line-height: 1.6; }
-.ticker-set em { font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: 20px; letter-spacing: 0; text-transform: none; color: oklch(82% 0.1 75); }
-.ticker-set i { font-style: normal; color: oklch(70% 0.09 72); font-size: 10px; }
-html.fx .ticker { padding: 12px 0; animation: bandIn 0.8s var(--ease-out) 0.7s both; }
-html.fx .ticker-track { display: flex; width: max-content; }
-html.fx .ticker-set { flex: none; flex-wrap: nowrap; white-space: nowrap; padding-right: 22px; }
-html.fx .ticker-track.run { animation: tick var(--tick, 40s) linear infinite; }
-html.fx .ticker:hover .ticker-track { animation-play-state: paused; }
-@keyframes tick { to { transform: translateX(-50%); } }
 @keyframes bandIn { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 
 /* Scroll tweens. data-fx is set by script, so nothing is hidden unless the observer exists. */
@@ -668,13 +656,10 @@ html.fx .closing h2[data-fx].fx-in em { background-size: 100% 2px; }
   .hero-kicker span { margin-right: -0.32em; }
   .hero-kicker::before, .hero-kicker::after { width: 24px; }
   html.fx .replay { display: none; }
-  .ticker-set { font-size: 10px; letter-spacing: 2.5px; gap: 4px 16px; }
-  .ticker-set em { font-size: 17px; }
-  html.fx .ticker-set { padding-right: 16px; }
 }
 @media (max-width: 380px) { .hero-kicker { letter-spacing: 0.22em; gap: 8px; } .hero-kicker span { margin-right: -0.22em; } .hero-kicker::before, .hero-kicker::after { width: 12px; } }
 @media (hover: none) { .cap-card:hover, .addon-card:hover, .tier-core:hover { transform: none; } }
-@media print { html.fx [data-fx] { opacity: 1 !important; transform: none !important; } .stage, .ticker, .replay, .scrub { display: none !important; } }
+@media print { html.fx [data-fx] { opacity: 1 !important; transform: none !important; } .stage, .replay, .scrub { display: none !important; } }
 </style>
 <script type="text/javascript">     (function(c,l,a,r,i,t,y){         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};         t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);     })(window, document, "clarity", "script", "y0ez4omsj4"); </script>  
 <script>(function(d){try{if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))d.classList.add('fx')}catch(e){}})(document.documentElement)</script>
@@ -781,13 +766,6 @@ html.fx .closing h2[data-fx].fx-in em { background-size: 100% 2px; }
   h.classList.add('split');
 })();
 </script>
-
-<!-- Ticker: the line Soulcraft works under, and the engines it applies to -->
-<div class="ticker">
-  <div class="ticker-track">
-    <p class="ticker-set"><em>Influencing intelligence</em> <i aria-hidden="true">&#10022;</i> Google <i aria-hidden="true">&#10022;</i> ChatGPT <i aria-hidden="true">&#10022;</i> Claude <i aria-hidden="true">&#10022;</i> Gemini <i aria-hidden="true">&#10022;</i> AI Overviews <i aria-hidden="true">&#10022;</i></p>
-  </div>
-</div>
 
 <!-- Trusted by / client logos -->
 <section class="client-strip" aria-labelledby="trusted-by-label">
@@ -1283,7 +1261,7 @@ function submitClosing() {
 </script>
 <script>
 // ============================================================
-// Motion layer: ticker, scroll tweens, parallax, tilt, scrubber.
+// Motion layer: scroll tweens, parallax, tilt, scrubber.
 // Only runs when the head script set html.fx (JS on, no reduced-motion request).
 // ============================================================
 (function () {
@@ -1299,29 +1277,6 @@ function submitClosing() {
     void hero.offsetWidth;
     hero.classList.add('play');
   });
-
-  // Ticker: clone the one real set (clones are aria-hidden) until it loops seamlessly
-  var track = document.querySelector('.ticker-track');
-  if (track) {
-    var set = track.querySelector('.ticker-set');
-    var build = function () {
-      Array.prototype.slice.call(track.querySelectorAll('[data-clone]')).forEach(function (c) { c.remove(); });
-      var w = set.getBoundingClientRect().width;
-      if (!w) return;
-      var perHalf = Math.ceil(window.innerWidth / w) + 1;
-      for (var n = 1; n < perHalf * 2; n++) {
-        var c = set.cloneNode(true);
-        c.setAttribute('aria-hidden', 'true');
-        c.setAttribute('data-clone', '');
-        track.appendChild(c);
-      }
-      track.style.setProperty('--tick', Math.round(perHalf * w / 55) + 's');
-      track.classList.add('run');
-    };
-    build();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(build);
-    var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(build, 200); });
-  }
 
   // Scroll scrubber under the nav
   var nav = document.querySelector('nav');
