@@ -884,32 +884,32 @@ html.fx .closing h2[data-fx].fx-in em { background-size: 100% 2px; }
     <div class="chapter-num" id="trusted-by-label">Trusted by</div>
     <div class="client-logos">
       <a href="https://www.axonis.ai/" target="_blank" rel="noopener" aria-label="Axonis (opens in a new tab)">
-        <img class="logo-axonis" src="images/clients/axonis.png" alt="Axonis logo" width="384" height="40" loading="lazy" decoding="async">
+        <img class="logo-axonis" src="images/clients/axonis.png" alt="Axonis logo" width="384" height="40" decoding="async">
       </a>
       <a href="https://deepbook.xyz/" target="_blank" rel="noopener" aria-label="DeepBook (opens in a new tab)">
-        <img class="logo-deepbook" src="images/clients/deepbook.png" alt="DeepBook logo" width="600" height="98" loading="lazy" decoding="async">
+        <img class="logo-deepbook" src="images/clients/deepbook.png" alt="DeepBook logo" width="600" height="98" decoding="async">
       </a>
       <a href="https://ironweave.io/" target="_blank" rel="noopener" aria-label="IronWeave (opens in a new tab)">
-        <img class="logo-ironweave" src="images/clients/ironweave.png" alt="IronWeave logo" width="600" height="119" loading="lazy" decoding="async">
+        <img class="logo-ironweave" src="images/clients/ironweave.png" alt="IronWeave logo" width="600" height="119" decoding="async">
       </a>
       <a href="https://www.sui.io/" target="_blank" rel="noopener" aria-label="Sui (opens in a new tab)">
-        <img class="logo-sui" src="images/clients/sui.png" alt="Sui logo" width="480" height="249" loading="lazy" decoding="async">
+        <img class="logo-sui" src="images/clients/sui.png" alt="Sui logo" width="480" height="249" decoding="async">
       </a>
       <a href="https://www.ussportscamps.com/" target="_blank" rel="noopener" aria-label="US Sports Camps (opens in a new tab)">
-        <img class="logo-ussc" src="images/clients/us-sports-camps.png" alt="US Sports Camps logo" width="600" height="117" loading="lazy" decoding="async">
+        <img class="logo-ussc" src="images/clients/us-sports-camps.png" alt="US Sports Camps logo" width="600" height="117" decoding="async">
       </a>
       <div class="logo-row-break" aria-hidden="true"></div>
       <a href="https://www.safesplash.com/" target="_blank" rel="noopener" aria-label="SafeSplash Swim School (opens in a new tab)">
-        <img class="logo-safesplash" src="images/clients/safesplash.png" alt="SafeSplash Swim School logo" width="414" height="133" loading="lazy" decoding="async">
+        <img class="logo-safesplash" src="images/clients/safesplash.png" alt="SafeSplash Swim School logo" width="414" height="133" decoding="async">
       </a>
       <a href="https://petpartners.org/" target="_blank" rel="noopener" aria-label="Pet Partners (opens in a new tab)">
-        <img class="logo-petpartners" src="images/clients/pet-partners.png" alt="Pet Partners logo" width="479" height="157" loading="lazy" decoding="async">
+        <img class="logo-petpartners" src="images/clients/pet-partners.png" alt="Pet Partners logo" width="479" height="157" decoding="async">
       </a>
       <a href="https://www.clarios.com/" target="_blank" rel="noopener" aria-label="Clarios (opens in a new tab)">
-        <img class="logo-clarios" src="images/clients/clarios.png" alt="Clarios logo" width="600" height="70" loading="lazy" decoding="async">
+        <img class="logo-clarios" src="images/clients/clarios.png" alt="Clarios logo" width="600" height="70" decoding="async">
       </a>
       <a href="https://securitize.io/" target="_blank" rel="noopener" aria-label="Securitize (opens in a new tab)">
-        <img class="logo-securitize" src="images/clients/securitize.png" alt="Securitize logo" width="600" height="97" loading="lazy" decoding="async">
+        <img class="logo-securitize" src="images/clients/securitize.png" alt="Securitize logo" width="600" height="97" decoding="async">
       </a>
     </div>
   </div>
@@ -1829,7 +1829,22 @@ function submitClosing() {
     });
   };
   mark('.client-strip .chapter-num', 'rise');
-  mark('.client-logos a', 'pop', 55);
+  // Client logos: staggered one by one on wide screens. On phones the row wraps, so reveal the whole set together
+  // as soon as the strip is near the viewport; otherwise the last row (Clarios, Securitize) pops in late.
+  var logoBox = document.querySelector('.client-logos');
+  if (logoBox && window.matchMedia && matchMedia('(max-width: 768px)').matches) {
+    var logoLinks = Array.prototype.slice.call(logoBox.querySelectorAll('a'));
+    logoLinks.forEach(function (el) { el.setAttribute('data-fx', 'pop'); });
+    var logoIo = new IntersectionObserver(function (entries) {
+      if (!entries.some(function (en) { return en.isIntersecting; })) return;
+      logoIo.disconnect();
+      logoLinks.forEach(function (el) { el.classList.add('fx-in'); });
+      setTimeout(function () { logoLinks.forEach(function (el) { el.removeAttribute('data-fx'); el.classList.remove('fx-in'); }); }, 1100);
+    }, { rootMargin: '0px 0px 25% 0px', threshold: 0 });
+    logoIo.observe(logoBox);
+  } else {
+    mark('.client-logos a', 'pop', 55);
+  }
   mark('.cap-grid > .cap-card', 'card', 110);
   mark('.capabilities > .container > .chapter-num, .capabilities > .container > h2, .capabilities > .container > p', 'rise', 80, 3);
   mark('.manifesto blockquote, .manifesto .attribution, .manifesto .founder-bio', 'rise', 90);
