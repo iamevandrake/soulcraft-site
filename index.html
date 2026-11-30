@@ -590,6 +590,9 @@ html.fx .opening h1 .w { display: inline-block; overflow: hidden; vertical-align
 html.fx .opening h1 .wi { display: inline-block; transform-origin: 0 100%; }
 html.fx .opening.play h1 .wi { animation: wordUp 0.7s var(--ease-out) both; animation-delay: calc(0.1s + var(--i, 0) * 0.04s); }
 html.fx .opening h1 em .wi { background-image: linear-gradient(100deg, var(--color-accent) 0%, var(--color-accent) 42%, oklch(78% 0.12 75) 50%, var(--color-accent) 58%, var(--color-accent) 100%); background-size: 260% 100%; background-position: 100% 0; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+/* The gradient text fill only paints inside the box, so give it room for descenders (the g in Google). */
+html.fx .opening h1 em .wi { padding: 0.1em 0.04em 0.3em; margin: -0.1em -0.04em -0.3em; }
+html.fx .opening h1 em .w { padding-bottom: 0.3em; margin-bottom: -0.3em; }
 html.fx .opening.play h1 em .wi { animation: wordUp 0.7s var(--ease-out) both, shine 6s ease-in-out 1.3s infinite; animation-delay: calc(0.1s + var(--i, 0) * 0.04s), 1.3s; }
 @keyframes wordUp { from { transform: translateY(118%) rotate(5deg); } to { transform: none; } }
 @keyframes shine { 0% { background-position: 100% 0; } 22%, 100% { background-position: 0 0; } }
