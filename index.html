@@ -351,6 +351,10 @@ nav .container { display: flex; align-items: center; justify-content: space-betw
 .nav-right { display: flex; gap: 24px; align-items: center; }
 .nav-right a { color: var(--muted); font-size: 13px; font-weight: 500; transition: color 0.2s; }
 .nav-right a:hover { color: var(--white); }
+.nav-fav { display: inline-flex; align-items: center; gap: 6px; }
+.nav-fav svg { width: 13px; height: 13px; flex-shrink: 0; color: var(--color-accent-line); transition: transform 0.5s var(--ease-back), color var(--dur-fast); }
+.nav-fav:hover svg, .nav-fav:focus-visible svg { color: var(--accent); transform: rotate(72deg) scale(1.15); }
+.nav-drawer .nav-fav { display: flex; gap: 10px; }
 .nav-cta-btn { background: var(--accent) !important; color: var(--black) !important; padding: 8px 20px; border-radius: 6px; font-weight: 600 !important; font-size: 13px !important; }
 
 /* Chapter labels */
@@ -752,6 +756,7 @@ html.fx .closing h2[data-fx].fx-in em { background-size: 100% 2px; }
       <a href="/about/">About</a>
       <a href="/services/">Services</a>
       <a href="/learn/">Learn</a>
+      <a href="https://www.google.com/preferences/favorites?q=soulcraftagency.com" class="nav-fav" target="_blank" rel="noopener" title="Add Soulcraft to your Google favorites"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.2l2.05 4.3 4.7.6-3.45 3.25.88 4.65L8 11.72 3.82 14l.88-4.65L1.25 6.1l4.7-.6z"/></svg>Add to favorites</a>
       <a href="/contact/" class="nav-cta-btn">Get Started</a>
     </div>
     <button class="nav-burger" aria-label="Open menu" aria-expanded="false">
@@ -763,6 +768,7 @@ html.fx .closing h2[data-fx].fx-in em { background-size: 100% 2px; }
   <a href="/about/">About</a>
       <a href="/services/">Services</a>
   <a href="/learn/">Learn</a>
+  <a href="https://www.google.com/preferences/favorites?q=soulcraftagency.com" class="nav-fav" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.2l2.05 4.3 4.7.6-3.45 3.25.88 4.65L8 11.72 3.82 14l.88-4.65L1.25 6.1l4.7-.6z"/></svg>Add to favorites on Google</a>
   <a href="/contact/" class="nav-cta-btn">Get Started</a>
 </div>
 
