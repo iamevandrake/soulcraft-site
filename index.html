@@ -534,6 +534,12 @@ html.fx .opening.play .hero-soul-tool { animation: subIn 0.8s var(--ease-out) 0.
 .closing-form input:focus { border-color: var(--accent); }
 .closing-form button { padding: 18px 32px; background: var(--accent); color: var(--black); border: none; border-radius: 10px; font-weight: 700; font-size: 15px; cursor: pointer; font-family: 'Inter', sans-serif; white-space: nowrap; }
 .closing-form button:hover { background: var(--white); }
+.closing-fav { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; margin: 28px auto 0; font-size: 13px; color: var(--muted); font-family: 'Inter', sans-serif; }
+.closing-fav a { display: inline-flex; align-items: center; gap: 8px; margin-left: 6px; padding: 9px 16px; border: 1px solid var(--border); border-radius: 999px; color: var(--white); font-weight: 600; text-decoration: none; transition: border-color var(--dur-mid) var(--ease-out), color var(--dur-fast), transform var(--dur-mid) var(--ease-back); }
+.closing-fav a svg { width: 14px; height: 14px; flex-shrink: 0; color: var(--color-accent-line); transition: transform 0.5s var(--ease-back), color var(--dur-fast); }
+.closing-fav a:hover, .closing-fav a:focus-visible { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+.closing-fav a:hover svg, .closing-fav a:focus-visible svg { color: var(--accent); transform: rotate(72deg) scale(1.15); }
+@media (max-width: 560px) { .closing-fav { flex-direction: column; gap: 12px; } .closing-fav a { margin-left: 0; } }
 
 /* Footer */
 footer { padding: 48px 0; border-top: 1px solid var(--border); }
@@ -1209,6 +1215,10 @@ html.fx .closing h2[data-fx].fx-in em { background-size: 100% 2px; }
     <div class="closing-form">
       <input type="email" placeholder="you@company.com" id="closingEmail" aria-label="Your email address">
       <button onclick="submitClosing()">Start the Conversation</button>
+    </div>
+    <div class="closing-fav">
+      <span>Not ready to talk yet?</span>
+      <a href="https://www.google.com/preferences/favorites?q=soulcraftagency.com" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.2l2.05 4.3 4.7.6-3.45 3.25.88 4.65L8 11.72 3.82 14l.88-4.65L1.25 6.1l4.7-.6z"/></svg>Add to favorites on Google</a>
     </div>
   </div>
 </section>
