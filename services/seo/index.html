@@ -12,6 +12,10 @@ permalink: /services/seo/
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-FXWVCQJ7YT');
+  document.addEventListener('click', function(e) {
+    var a = e.target.closest && e.target.closest('a[href^="mailto:"]');
+    if (a) gtag('event', 'email_click', { link_url: a.href.split('?')[0] });
+  });
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -765,6 +769,7 @@ footer.sf-footer { padding: 64px 0 36px; border-top: 1px solid var(--color-rule,
         body: JSON.stringify(data)
       });
       if (!res.ok) throw new Error('Submission failed');
+      if (window.gtag) gtag('event', 'generate_lead', { form_name: 'seo-lead' });
       this.style.display = 'none';
       success.style.display = 'block';
     } catch (err) {
