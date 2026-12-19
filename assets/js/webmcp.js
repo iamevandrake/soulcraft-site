@@ -63,7 +63,7 @@
     pricing: {
       currency: 'USD',
       core: { name: 'Core Engagement', pricePerMonth: 5000,
-        includes: ['A content engine and hub', 'AI visibility and share of voice monitoring', 'Technical SEO auditing and website advisory',
+        includes: ['A content engine and hub', 'AI visibility, share of voice and recommendation monitoring', 'Technical SEO auditing and website advisory',
           'Weekly reporting, analysis and strategy', 'Weekly calls, Slack in between', 'Ideation on PR and thought leadership'] },
       addOns: [
         { name: 'Distribution Engine', pricePerMonth: 2500, description: 'Channel-tailored posting on LinkedIn, Medium, Reddit, Substack and X.' },
