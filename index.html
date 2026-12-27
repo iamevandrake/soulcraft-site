@@ -1117,6 +1117,103 @@ html.fx .closing h2[data-fx].fx-in em { background-size: 100% 2px; }
     <div style="margin-top:48px;border-top:1px solid var(--border);padding-top:48px;text-align:center;">
       <div class="chapter-num" style="text-align:center;">Results, measured</div>
       <p style="max-width:640px;margin:0 auto;">Every engagement is instrumented from day one: citation lift across AI engines, time to first tracked citation, and share of voice against the competitors you name. We publish figures only after they are verified, with the method and the date range beside them.</p>
+      <!-- Client results chart. Snapshot of Scrunch data, Sep 14 to Dec 20, 2026 (pulled Dec 26, 2026). To refresh, replace the numbers in the tiles, the table and the scr-data JSON together. -->
+      <style>
+      .scr { max-width:860px; margin:48px auto 0; text-align:left; background:var(--color-surface); border:1px solid var(--color-rule); border-radius:var(--radius); padding:36px 36px 28px; }
+      .scr-kicker { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:3px; color:var(--color-accent); margin-bottom:12px; }
+      .scr h3 { font-family:var(--font-display); font-size:clamp(22px,2.6vw,28px); line-height:1.25; color:var(--color-ink); margin:0 0 10px; }
+      .scr-lede { font-size:15px; line-height:1.6; color:var(--color-body); margin:0 0 28px; max-width:680px; }
+      .scr-tiles { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-bottom:28px; }
+      .scr-tile { border-top:1px solid var(--color-rule-strong); padding-top:14px; }
+      .scr-tile-label { font-size:13px; font-weight:600; color:var(--color-body); display:flex; align-items:center; gap:8px; }
+      .scr-tile-label i, .scr-legend i { width:14px; height:3px; border-radius:2px; display:inline-block; flex:none; }
+      .scr-tile-num { font-family:var(--font-display); font-size:clamp(30px,4vw,42px); color:var(--color-ink); line-height:1.1; margin:8px 0 4px; }
+      .scr-tile-sub { font-size:13px; color:var(--color-muted); }
+      .scr-tile-sub strong { color:var(--color-ink); font-weight:600; }
+      .scr-legend { display:flex; flex-wrap:wrap; gap:6px 20px; font-size:13px; color:var(--color-body); margin-bottom:8px; }
+      .scr-legend span { display:inline-flex; align-items:center; gap:8px; }
+      .scr-plot { position:relative; }
+      .scr-plot svg { display:block; width:100%; overflow:visible; }
+      .scr-plot text { font-family:var(--font-body); font-size:12px; fill:var(--color-muted); }
+      .scr-tip { position:absolute; top:0; pointer-events:none; background:var(--color-ink); color:var(--color-paper); font-size:12px; line-height:1.5; padding:8px 10px; border-radius:6px; white-space:nowrap; z-index:2; }
+      .scr-tip b { display:block; margin-bottom:2px; }
+      .scr-tip i { width:8px; height:8px; border-radius:50%; display:inline-block; margin-right:6px; }
+      .scr-method { font-size:13px; line-height:1.6; color:var(--color-muted); margin:20px 0 0; }
+      .scr details { margin-top:14px; font-size:13px; color:var(--color-body); }
+      .scr summary { cursor:pointer; color:var(--color-accent); font-weight:600; }
+      .scr-tablewrap { overflow-x:auto; }
+      .scr table { border-collapse:collapse; width:100%; margin-top:12px; font-variant-numeric:tabular-nums; }
+      .scr th, .scr td { text-align:right; padding:6px 10px; border-bottom:1px solid var(--color-rule); white-space:nowrap; font-weight:400; }
+      .scr thead th { font-weight:600; color:var(--color-ink); }
+      .scr th:first-child { text-align:left; }
+      @media (max-width:600px) { .scr { padding:24px 18px 20px; } .scr-tiles { grid-template-columns:1fr; gap:12px; } }
+      </style>
+      <figure class="scr" id="client-results">
+        <div class="scr-kicker">Across our clients</div>
+        <h3>How often AI answers mention, cite and recommend our clients</h3>
+        <p class="scr-lede">The weekly average across a sample of Soulcraft clients, each tracked every week from September 14 to December 20, 2026. Each tile shows the latest week against the first.</p>
+        <div class="scr-tiles">
+            <div class="scr-tile"><div class="scr-tile-label"><i style="background:#9A4A1E"></i>Mention rate</div><div class="scr-tile-num">46%</div><div class="scr-tile-sub">from 42.5% &middot; <strong>+3.8 pts</strong></div></div>
+            <div class="scr-tile"><div class="scr-tile-label"><i style="background:#008A7C"></i>Citation rate</div><div class="scr-tile-num">23%</div><div class="scr-tile-sub">from 22.9% &middot; <strong>−0.3 pts</strong></div></div>
+            <div class="scr-tile"><div class="scr-tile-label"><i style="background:#34508F"></i>Recommendation rate</div><div class="scr-tile-num">15%</div><div class="scr-tile-sub">from 11.4% &middot; <strong>+3.7 pts</strong></div></div>
+        </div>
+        <div class="scr-legend" aria-hidden="true"><span><i style="background:#9A4A1E"></i>Mention rate</span><span><i style="background:#008A7C"></i>Citation rate</span><span><i style="background:#34508F"></i>Recommendation rate</span></div>
+        <div class="scr-plot" id="scr-plot" role="img" aria-label="Line chart of the weekly average mention, citation and recommendation rate across a sample of Soulcraft clients, September 14 to December 20, 2026. Mention rate went from 42.5% to 46.3%, citation rate from 22.9% to 22.6%, recommendation rate from 11.4% to 15.1%."></div>
+        <figcaption class="scr-method">Source: Scrunch, 125,833 AI responses to the prompts we track for these clients. Mention rate is the share of responses that name the client. Citation rate is the share that cite a page on the client's own site. Recommendation rate is the share that recommend the client. Each client counts equally in the average. Clients who started tracking after September 14 are left out, so every week compares the same clients.</figcaption>
+        <details><summary>See the weekly figures</summary>
+          <div class="scr-tablewrap"><table>
+            <thead><tr><th scope="col">Week of</th><th scope="col">Mention rate</th><th scope="col">Citation rate</th><th scope="col">Recommendation rate</th><th scope="col">Responses</th></tr></thead>
+            <tbody><tr><th scope="row">Sep 14</th><td>42.5%</td><td>22.9%</td><td>11.4%</td><td>7,456</td></tr><tr><th scope="row">Sep 21</th><td>41.7%</td><td>24.2%</td><td>10.4%</td><td>7,365</td></tr><tr><th scope="row">Sep 28</th><td>43.3%</td><td>22.6%</td><td>10.2%</td><td>7,981</td></tr><tr><th scope="row">Oct 5</th><td>43.9%</td><td>22.9%</td><td>11.9%</td><td>7,565</td></tr><tr><th scope="row">Oct 12</th><td>45.6%</td><td>23.7%</td><td>14.1%</td><td>7,696</td></tr><tr><th scope="row">Oct 19</th><td>42.7%</td><td>21.1%</td><td>13.7%</td><td>9,570</td></tr><tr><th scope="row">Oct 26</th><td>41.5%</td><td>19.6%</td><td>13.5%</td><td>10,804</td></tr><tr><th scope="row">Nov 2</th><td>42.8%</td><td>20.2%</td><td>13.1%</td><td>8,537</td></tr><tr><th scope="row">Nov 9</th><td>44.9%</td><td>22.9%</td><td>13.5%</td><td>9,045</td></tr><tr><th scope="row">Nov 16</th><td>45.4%</td><td>24.4%</td><td>14.5%</td><td>10,162</td></tr><tr><th scope="row">Nov 23</th><td>47.1%</td><td>24.9%</td><td>15.9%</td><td>8,935</td></tr><tr><th scope="row">Nov 30</th><td>47.6%</td><td>24.9%</td><td>15.5%</td><td>8,416</td></tr><tr><th scope="row">Dec 7</th><td>48.3%</td><td>25.6%</td><td>15.4%</td><td>9,715</td></tr><tr><th scope="row">Dec 14</th><td>46.3%</td><td>22.6%</td><td>15.1%</td><td>12,586</td></tr></tbody>
+          </table></div>
+        </details>
+        <script type="application/json" id="scr-data">[{"d":"2026-09-14","n":7456,"m":42.5,"c":22.9,"r":11.4},{"d":"2026-09-21","n":7365,"m":41.7,"c":24.2,"r":10.4},{"d":"2026-09-28","n":7981,"m":43.3,"c":22.6,"r":10.2},{"d":"2026-10-05","n":7565,"m":43.9,"c":22.9,"r":11.9},{"d":"2026-10-12","n":7696,"m":45.6,"c":23.7,"r":14.1},{"d":"2026-10-19","n":9570,"m":42.7,"c":21.1,"r":13.7},{"d":"2026-10-26","n":10804,"m":41.5,"c":19.6,"r":13.5},{"d":"2026-11-02","n":8537,"m":42.8,"c":20.2,"r":13.1},{"d":"2026-11-09","n":9045,"m":44.9,"c":22.9,"r":13.5},{"d":"2026-11-16","n":10162,"m":45.4,"c":24.4,"r":14.5},{"d":"2026-11-23","n":8935,"m":47.1,"c":24.9,"r":15.9},{"d":"2026-11-30","n":8416,"m":47.6,"c":24.9,"r":15.5},{"d":"2026-12-07","n":9715,"m":48.3,"c":25.6,"r":15.4},{"d":"2026-12-14","n":12586,"m":46.3,"c":22.6,"r":15.1}]</script>
+        <script>
+        (function(){
+          var el=document.getElementById('scr-plot'); if(!el) return;
+          var D=JSON.parse(document.getElementById('scr-data').textContent);
+          var S=[['m','Mention','#9A4A1E'],['c','Citation','#008A7C'],['r','Recommendation','#34508F']];
+          var NS='http://www.w3.org/2000/svg', MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+          function lab(d){var p=d.split('-');return MO[+p[1]-1]+' '+(+p[2]);}
+          function mk(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+          function draw(){
+            el.innerHTML='';
+            var W=el.clientWidth||700, H=W<520?240:300, m={t:12,r:46,b:28,l:36}, iw=W-m.l-m.r, ih=H-m.t-m.b, YM=60;
+            var x=function(i){return m.l+iw*i/(D.length-1);}, y=function(v){return m.t+ih*(1-v/YM);};
+            var svg=mk('svg',{viewBox:'0 0 '+W+' '+H,height:H,'aria-hidden':'true'},el);
+            for(var t=0;t<=YM;t+=20){
+              mk('line',{x1:m.l,x2:m.l+iw,y1:y(t),y2:y(t),stroke:'var(--color-rule)','stroke-width':1},svg);
+              mk('text',{x:m.l-8,y:y(t)+4,'text-anchor':'end'},svg).textContent=t+'%';
+            }
+            var step=W<340?6:W<520?4:2;
+            D.forEach(function(r,i){ if(i%step) return; mk('text',{x:x(i),y:H-8,'text-anchor':i?'middle':'start'},svg).textContent=lab(r.d); });
+            S.forEach(function(s){
+              mk('path',{d:D.map(function(r,i){return (i?'L':'M')+x(i).toFixed(1)+' '+y(r[s[0]]).toFixed(1);}).join(''),fill:'none',stroke:s[2],'stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round'},svg);
+              var L=D[D.length-1];
+              mk('circle',{cx:x(D.length-1),cy:y(L[s[0]]),r:4,fill:s[2],stroke:'var(--color-surface)','stroke-width':2},svg);
+              var tx=mk('text',{x:x(D.length-1)+9,y:y(L[s[0]])+4},svg); tx.textContent=Math.round(L[s[0]])+'%'; tx.style.fill='var(--color-ink)'; tx.style.fontWeight='600';
+            });
+            var cross=mk('line',{y1:m.t,y2:m.t+ih,stroke:'var(--color-rule-strong)','stroke-width':1,visibility:'hidden'},svg);
+            var dots=S.map(function(s){return mk('circle',{r:4,fill:s[2],stroke:'var(--color-surface)','stroke-width':2,visibility:'hidden'},svg);});
+            var tip=document.createElement('div'); tip.className='scr-tip'; tip.hidden=true; el.appendChild(tip);
+            function show(px){
+              var i=Math.max(0,Math.min(D.length-1,Math.round((px-m.l)/iw*(D.length-1)))), r=D[i];
+              cross.setAttribute('x1',x(i)); cross.setAttribute('x2',x(i)); cross.setAttribute('visibility','visible');
+              S.forEach(function(s,k){dots[k].setAttribute('cx',x(i));dots[k].setAttribute('cy',y(r[s[0]]));dots[k].setAttribute('visibility','visible');});
+              tip.textContent='';
+              var b=document.createElement('b'); b.textContent='Week of '+lab(r.d); tip.appendChild(b);
+              S.forEach(function(s){var row=document.createElement('div'),sw=document.createElement('i');sw.style.background=s[2];row.appendChild(sw);row.appendChild(document.createTextNode(s[1]+' '+r[s[0]].toFixed(1)+'%'));tip.appendChild(row);});
+              tip.hidden=false;
+              var tw=tip.offsetWidth, left=x(i)+12; if(left+tw>W) left=x(i)-12-tw; tip.style.left=Math.max(0,left)+'px';
+            }
+            function hide(){tip.hidden=true;cross.setAttribute('visibility','hidden');dots.forEach(function(d){d.setAttribute('visibility','hidden');});}
+            el.onpointermove=function(e){show(e.clientX-el.getBoundingClientRect().left);};
+            el.onpointerleave=hide;
+          }
+          draw();
+          var to; window.addEventListener('resize',function(){clearTimeout(to);to=setTimeout(draw,150);});
+        })();
+        </script>
+      </figure>
       <figure class="home-testimonial" style="max-width:680px;margin:40px auto 0;">
         <blockquote cite="https://soulcraftagency.com/case-studies/axonis/#testimonial" style="font-family:'Playfair Display',serif;font-size:22px;line-height:1.5;color:var(--color-ink);font-style:italic;margin:0;">&ldquo;He rebuilt our site&rsquo;s technical foundation, grew our referring domains from 8 to more than 370, and made axonis.ai the source AI assistants cite when buyers ask about us.&rdquo;</blockquote>
         <figcaption style="margin-top:20px;display:flex;align-items:center;justify-content:center;gap:14px;font-size:14px;color:var(--muted);text-align:left;">
