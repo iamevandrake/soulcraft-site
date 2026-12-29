@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "site": "https://soulcraftagency.com",
-  "lastUpdated": "2026-10-09",
+  "lastUpdated": "2026-12-28",
   "pages": [
     {
       "slug": "services/seo",
@@ -53,6 +53,22 @@
       "updatedAt": "2026-10-09",
       "wordCount": 1550,
       "url": "https://soulcraftagency.com/learn/seo-means-superintelligence-engine-optimization/"
+    },
+    {
+      "slug": "why-soulcraft",
+      "title": "Why Soulcraft? What the Name Means",
+      "description": "Soulcraft means shaping an identity on purpose. Where the word comes from, and why an SEO agency took it as its name.",
+      "type": "about",
+      "primaryKeyword": "soulcraft",
+      "secondaryKeywords": [
+        "soulcraft meaning",
+        "what does soulcraft mean",
+        "why Soulcraft"
+      ],
+      "createdAt": "2026-12-28",
+      "updatedAt": "2026-12-28",
+      "wordCount": 530,
+      "url": "https://soulcraftagency.com/why-soulcraft/"
     }
   ]
 }
