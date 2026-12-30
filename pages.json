@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "site": "https://soulcraftagency.com",
-  "lastUpdated": "2026-12-28",
+  "lastUpdated": "2026-12-30",
   "pages": [
     {
       "slug": "services/seo",
@@ -69,6 +69,24 @@
       "updatedAt": "2026-12-28",
       "wordCount": 530,
       "url": "https://soulcraftagency.com/why-soulcraft/"
+    },
+    {
+      "slug": "learn/recommendation-rate",
+      "title": "Why Recommendation Rate Is the Holy Grail of Marketing",
+      "description": "Scrunch now counts how often AI recommends a brand. Across our clients, AI named them in 44% of answers and recommended them in 13%. Why that gap matters.",
+      "type": "learn",
+      "contentType": "Perspective",
+      "primaryKeyword": "recommendation rate",
+      "secondaryKeywords": [
+        "AI recommendation rate",
+        "Scrunch recommendation rate",
+        "recommendation rate vs mention rate",
+        "AI search metrics"
+      ],
+      "createdAt": "2026-12-30",
+      "updatedAt": "2026-12-30",
+      "wordCount": 2100,
+      "url": "https://soulcraftagency.com/learn/recommendation-rate/"
     }
   ]
 }

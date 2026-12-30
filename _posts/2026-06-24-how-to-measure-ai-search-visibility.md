@@ -3,7 +3,7 @@ layout: post
 title: "How to Measure Your Brand's Visibility in AI Search"
 description: "How to measure whether ChatGPT and Gemini recommend you: the four metrics that matter, a repeatable baseline method, and how to tell signal from noise."
 date: 2026-06-24
-last_modified_at: 2026-07-30
+last_modified_at: 2026-12-30
 category: learn
 content_type: Guide
 keywords: "how to measure AI search visibility, track AI search citations, AI visibility baseline, share of voice AI search, monitor brand in ChatGPT, AEO measurement, LLM visibility, LLM SEO, generative engine visibility tracking"
@@ -45,7 +45,7 @@ Nearly everything worth knowing reduces to four numbers. Keep them separate. The
 
 Presence is the floor. Expressed as a rate: of the prompts you track, what percentage produce a response that mentions you. It is the metric most worth watching in the first ninety days, because going from zero to occasionally-mentioned is the hardest and most valuable move you will make.
 
-Presence says nothing about whether you were recommended. You can be present as a footnote, as a competitor's alternative, or as an example of what to avoid. That is what the other three metrics are for.
+Presence says nothing about whether you were recommended. You can be present as a footnote, as a competitor's alternative, or as an example of what to avoid. That is what the other three metrics are for. Since December 2026 that question also has a metric of its own: [recommendation rate](/learn/recommendation-rate/).
 
 ### 2. Citation
 
