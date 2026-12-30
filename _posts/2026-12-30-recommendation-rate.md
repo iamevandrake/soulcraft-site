@@ -113,6 +113,14 @@ This is the finding I find most useful, because it says what earns a recommendat
 
 **It compares.** Run it on prompts that name no brand and you can see how often the engines recommend you, and how often they recommend each competitor, on the same questions. That is the closest thing to a scoreboard for AI answers I know of.
 
+## Isn't customer lifetime value the holy grail?
+
+It is the fair objection. I took Pete Fader's class at Wharton on modeling customer lifetime value, so I don't wave it away. CLV is counted in dollars. It covers the whole relationship, well past the first sale, and it tells you how much a customer is worth winning. If the grail is the number a business is finally run on, CLV has the better claim.
+
+CLV has two limits that no model fixes. It arrives late: you learn what a customer was worth months or years after the marketing that won them. And it only sees the people who showed up. The buyer who asked an engine, was pointed to a competitor and never visited you appears nowhere in your customer data.
+
+Recommendation rate measures that moment. So I hold the two together. CLV tells you what a customer is worth, and recommendation rate tells you whether you are in the running to win them. One is the result, and the other is the earliest signal of it that I know how to move. For marketing, which works on everything before the sale, that signal is the grail.
+
 ## Can you move it?
 
 In our sample it moved, and it moved faster than mentions did. Comparing the first four weeks of the window with the last four, mention rate went from 43% to 47% and recommendation rate from 11% to 15%. Both gained about four and a half points. For mention rate that is a 10% lift. For recommendation rate it is 41%. The share of mentions that were recommendations rose from 26% to 33%.
