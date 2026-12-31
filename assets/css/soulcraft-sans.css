@@ -35,3 +35,12 @@ h1 em, h2 em, h3 em { font-style: normal !important; }
 
 /* Lockup: pull the wordmark in close to the heartmark. */
 .logo, .sf-footer .sf-brand { gap: 4px !important; }
+
+/* Pricing: figures and plan names in Soulcraft Sans (its numerals are clearer than Playfair's old-style ones). */
+.tier-price, .tier-name, .addon-name, .addon-price {
+  font-family: 'Soulcraft Sans', 'Inter', system-ui, sans-serif !important;
+  font-weight: 700 !important;
+}
+
+/* Domain field: a form input, so it uses the body font like the button beside it. */
+.hero-domain-input { font-family: var(--font-body, 'Inter', system-ui, sans-serif) !important; }
