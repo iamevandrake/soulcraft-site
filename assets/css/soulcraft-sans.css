@@ -27,3 +27,8 @@ h1 em, h2 em, h3 em { font-style: normal !important; }
   font-weight: 700 !important;
   letter-spacing: -0.005em;
 }
+
+/* Heartmark: heavier strokes so the icon matches the weight of the wordmark. */
+.logo svg rect, .logo svg path,
+.sf-footer .sf-brand svg rect, .sf-footer .sf-brand svg path { stroke-width: 12; }
+.logo svg circle, .sf-footer .sf-brand svg circle { stroke: currentColor; stroke-width: 7; }
