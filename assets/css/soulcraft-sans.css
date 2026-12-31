@@ -32,3 +32,6 @@ h1 em, h2 em, h3 em { font-style: normal !important; }
 .logo svg rect, .logo svg path,
 .sf-footer .sf-brand svg rect, .sf-footer .sf-brand svg path { stroke-width: 12; }
 .logo svg circle, .sf-footer .sf-brand svg circle { stroke: currentColor; stroke-width: 7; }
+
+/* Lockup: pull the wordmark in close to the heartmark. */
+.logo, .sf-footer .sf-brand { gap: 4px !important; }
