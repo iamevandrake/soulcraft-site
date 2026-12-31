@@ -1,0 +1,29 @@
+/* Soulcraft Sans — the agency's own display typeface.
+ * Applied to headlines (h1–h3) and the Soulcraft wordmark site-wide.
+ * Loaded after each page's inline styles; remove the <link> to this file to revert to Playfair Display.
+ */
+@font-face {
+  font-family: 'Soulcraft Sans';
+  src: url('/assets/fonts/SoulcraftSans-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+h1, h2, h3 {
+  font-family: 'Soulcraft Sans', 'Inter', system-ui, sans-serif !important;
+  font-weight: 700 !important;
+}
+
+/* One weight, no italic: keep emphasis upright so browsers don't fake a slant. */
+h1 em, h2 em, h3 em { font-style: normal !important; }
+
+/* Footer column labels are small uppercase Inter, not headlines. */
+.sf-footer h2 { font-family: var(--font-body, 'Inter', system-ui, sans-serif) !important; }
+
+/* Wordmark in the nav and footer. */
+.logo, .logo-text, .sf-footer .sf-brand {
+  font-family: 'Soulcraft Sans', 'Inter', system-ui, sans-serif !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.005em;
+}
