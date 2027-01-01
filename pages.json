@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "site": "https://soulcraftagency.com",
-  "lastUpdated": "2026-12-30",
+  "lastUpdated": "2026-12-31",
   "pages": [
     {
       "slug": "services/seo",
@@ -87,6 +87,23 @@
       "updatedAt": "2026-12-30",
       "wordCount": 2100,
       "url": "https://soulcraftagency.com/learn/recommendation-rate/"
+    },
+    {
+      "slug": "soulcraft-sans",
+      "title": "Soulcraft Sans: A Bold Display Typeface",
+      "description": "Soulcraft Sans is the bold display typeface Soulcraft made for its own identity. The story of why and how it was made, and where to buy a license.",
+      "type": "product",
+      "primaryKeyword": "Soulcraft Sans",
+      "secondaryKeywords": [
+        "Soulcraft Sans font",
+        "Soulcraft typeface",
+        "Soulcraft font",
+        "display typeface made with AI"
+      ],
+      "createdAt": "2026-12-31",
+      "updatedAt": "2026-12-31",
+      "wordCount": 820,
+      "url": "https://soulcraftagency.com/soulcraft-sans/"
     }
   ]
 }
