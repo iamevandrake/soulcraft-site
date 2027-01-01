@@ -10,6 +10,8 @@
   font-display: swap;
 }
 
+:root { --font-headline: 'Soulcraft Sans', 'Inter', system-ui, sans-serif; }
+
 h1, h2, h3 {
   font-family: 'Soulcraft Sans', 'Inter', system-ui, sans-serif !important;
   font-weight: 700 !important;

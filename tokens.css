@@ -33,6 +33,7 @@
   --accent-glow: transparent;
 
   /* — Type — */
+  --font-headline: 'Soulcraft Sans', 'Inter', system-ui, sans-serif;
   --font-display: 'Playfair Display', Georgia, serif;
   --font-body: 'Inter', system-ui, sans-serif;
 
